@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Sudoku — Fácil, Normal y Difícil</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <button type="button" id="brandBtn" class="brand" data-i18n-aria="goHome" aria-label="Ir al inicio">
+        <span class="brand-grid" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-text">
+          <strong>Infinite Sudoku</strong>
+          <small data-i18n="brandSubtitle">Tableros únicos sin fin</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="stat-pill" data-i18n-title="totalSolvedTitle" title="Total de tableros resueltos">
+          <span class="stat-pill-label" data-i18n="solvedLabel">Resueltos</span>
+          <strong id="totalSolvedCount">0</strong>
+        </div>
+        <div class="stat-pill" data-i18n-title="streakTitle" title="Racha actual de victorias">
+          <span class="stat-pill-label" data-i18n="streakLabel">Racha</span>
+          <strong id="streakCount">0</strong>
+        </div>
+
+        <!-- Language Switcher with SVG Flags -->
+        <div id="langSwitcher" class="lang-switcher" role="group" data-i18n-aria="languageSelectorAria" aria-label="Idioma">
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="true" title="Español">
+            <svg class="flag-icon" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="12" rx="2" fill="#AA151B" />
+              <rect y="3" width="18" height="6" fill="#F1BF00" />
+              <circle cx="5.2" cy="6" r="1.1" fill="#AA151B" />
+            </svg>
+            <span>ES</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">
+            <svg class="flag-icon" viewBox="0 0 18 12" aria-hidden="true">
+              <clipPath id="ukClip"><rect width="18" height="12" rx="2" /></clipPath>
+              <g clip-path="url(#ukClip)">
+                <rect width="18" height="12" fill="#012169" />
+                <path d="M0,0 L18,12 M18,0 L0,12" stroke="#FFFFFF" stroke-width="2.2" />
+                <path d="M0,0 L18,12 M18,0 L0,12" stroke="#C8102E" stroke-width="1" />
+                <path d="M9,0 V12 M0,6 H18" stroke="#FFFFFF" stroke-width="3.4" />
+                <path d="M9,0 V12 M0,6 H18" stroke="#C8102E" stroke-width="1.8" />
+              </g>
+            </svg>
+            <span>EN</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" title="Deutsch">
+            <svg class="flag-icon" viewBox="0 0 18 12" aria-hidden="true">
+              <clipPath id="deClip"><rect width="18" height="12" rx="2" /></clipPath>
+              <g clip-path="url(#deClip)">
+                <rect width="18" height="4" y="0" fill="#111111" />
+                <rect width="18" height="4" y="4" fill="#DD0000" />
+                <rect width="18" height="4" y="8" fill="#FFCE00" />
+              </g>
+            </svg>
+            <span>DE</span>
+          </button>
+        </div>
+
+        <!-- 3-Mode Theme Switcher: Light / Dark / Black -->
+        <div id="themeSwitcher" class="theme-switcher" role="group" data-i18n-aria="themeSwitcherAria" aria-label="Tema visual">
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true" data-i18n-title="themeLightTitle" title="Modo claro">
+            <span class="theme-dot theme-dot-light" aria-hidden="true"></span>
+            <span data-i18n="themeLight">Claro</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false" data-i18n-title="themeDarkTitle" title="Modo oscuro (Dark)">
+            <span class="theme-dot theme-dot-dark" aria-hidden="true"></span>
+            <span data-i18n="themeDark">Dark</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-choice="black" aria-pressed="false" data-i18n-title="themeBlackTitle" title="Modo negro puro">
+            <span class="theme-dot theme-dot-black" aria-hidden="true"></span>
+            <span data-i18n="themeBlack">Negro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="homeView" class="home-view" data-i18n-aria="homeAria" aria-label="Inicio de Sudoku">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="heroBadge">Generador Infinito &bull; Soluciones Únicas</span>
+            </div>
+            <h1 data-i18n="heroTitle">Entrena tu mente. Tableros infinitos al instante.</h1>
+            <p class="hero-copy" data-i18n="heroCopy">
+              Disfruta un Sudoku limpio, rápido y sin distracciones. Cada partida se crea al momento con solución única garantizada en Fácil, Normal o Difícil.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" id="randomLevelBtn" class="btn-random-hero">
+                <span class="dice-icon" aria-hidden="true">&#9861;</span>
+                <span data-i18n="playRandomLevel">Jugar Nivel Aleatorio</span>
+                <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+              <a href="#levelsSection" class="btn-ghost hero-secondary-cta" data-i18n="exploreLevels">Elegir dificultad</a>
+            </div>
+
+            <div class="hero-trust-row">
+              <span class="trust-pill" data-i18n="trustFree">&#10003; 100% Gratis y sin límites</span>
+              <span class="trust-pill" data-i18n="trustNoSignup">&#10003; Sin registro ni descargas</span>
+              <span class="trust-pill" data-i18n="trustUnique">&#10003; Solución única verificada</span>
+            </div>
+          </div>
+
+          <!-- Visual Product Showcase -->
+          <div class="hero-showcase" aria-hidden="true">
+            <div class="showcase-card">
+              <div class="showcase-header">
+                <span class="showcase-pill" data-i18n="showcaseLive">Vista previa 9&times;9</span>
+                <span class="showcase-tag">&infin; <span data-i18n="showcaseInfinite">Infinito</span></span>
+              </div>
+              <div class="showcase-mini-grid">
+                <span class="sg-given">5</span><span></span><span class="sg-given">3</span>
+                <span></span><span class="sg-selected">7</span><span></span>
+                <span class="sg-given">6</span><span></span><span></span>
+                <span></span><span class="sg-peer">9</span><span class="sg-given">8</span>
+                <span class="sg-peer"></span><span class="sg-accent">4</span><span class="sg-peer"></span>
+                <span></span><span class="sg-given">1</span><span></span>
+              </div>
+              <div class="showcase-footer">
+                <div>
+                  <small data-i18n="showcaseStat1Label">Generación</small>
+                  <strong data-i18n="showcaseStat1Val">&lt; 5 ms</strong>
+                </div>
+                <div>
+                  <small data-i18n="showcaseStat2Label">Niveles</small>
+                  <strong>3 + &infin;</strong>
+                </div>
+                <div>
+                  <small data-i18n="showcaseStat3Label">Temas</small>
+                  <strong data-i18n="showcaseStat3Val">Claro / Dark / Negro</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Level Cards -->
+      <section id="levelsSection" class="levels-section" data-i18n-aria="levelsAria" aria-label="Niveles de dificultad">
+        <div class="section-heading">
+          <div>
+            <h2 data-i18n="chooseDifficulty">Elige tu dificultad</h2>
+            <p class="section-sub" data-i18n="chooseDifficultySub">Partidas ilimitadas en cada nivel — cada clic genera un desafío nuevo.</p>
+          </div>
+          <span class="infinite-tag" data-i18n="infiniteGames">&infin; Partidas infinitas</span>
+        </div>
+
+        <div class="level-cards">
+          <!-- Easy Card -->
+          <article class="level-card level-easy" data-level="easy">
+            <div class="level-card-top">
+              <span class="level-chip" data-i18n="level1">Nivel 1</span>
+              <span class="level-clues" data-i18n="easyClues">40&ndash;44 pistas</span>
+            </div>
+            <div class="level-title-row">
+              <h3 data-i18n="easyLabel">Fácil</h3>
+              <span class="level-badge-tag" data-i18n="easyMarketingTag">Ideal para empezar</span>
+            </div>
+            <p class="level-desc" data-i18n="easyDesc">
+              Calentamiento suave con bastantes números iniciales. Ideal para partidas rápidas y relajadas.
+            </p>
+            <div class="level-meta">
+              <div>
+                <span class="meta-label" data-i18n="solvedLabel">Resueltos</span>
+                <strong id="easySolved">0</strong>
+              </div>
+              <div>
+                <span class="meta-label" data-i18n="bestTimeLabel">Mejor tiempo</span>
+                <strong id="easyBest">--:--</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-play-level" data-start-level="easy">
+              <span data-i18n="startEasy">Iniciar Fácil</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <!-- Normal Card -->
+          <article class="level-card level-normal" data-level="normal">
+            <div class="level-card-top">
+              <span class="level-chip" data-i18n="level2">Nivel 2</span>
+              <span class="level-clues" data-i18n="normalClues">32&ndash;36 pistas</span>
+            </div>
+            <div class="level-title-row">
+              <h3 data-i18n="normalLabel">Normal</h3>
+              <span class="level-badge-tag" data-i18n="normalMarketingTag">El más jugado</span>
+            </div>
+            <p class="level-desc" data-i18n="normalDesc">
+              Sudoku clásico equilibrado con deducción lógica constante y ritmo fluido.
+            </p>
+            <div class="level-meta">
+              <div>
+                <span class="meta-label" data-i18n="solvedLabel">Resueltos</span>
+                <strong id="normalSolved">0</strong>
+              </div>
+              <div>
+                <span class="meta-label" data-i18n="bestTimeLabel">Mejor tiempo</span>
+                <strong id="normalBest">--:--</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-play-level" data-start-level="normal">
+              <span data-i18n="startNormal">Iniciar Normal</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <!-- Hard Card -->
+          <article class="level-card level-hard" data-level="hard">
+            <div class="level-card-top">
+              <span class="level-chip" data-i18n="level3">Nivel 3</span>
+              <span class="level-clues" data-i18n="hardClues">25&ndash;28 pistas</span>
+            </div>
+            <div class="level-title-row">
+              <h3 data-i18n="hardLabel">Difícil</h3>
+              <span class="level-badge-tag" data-i18n="hardMarketingTag">Reto maestro</span>
+            </div>
+            <p class="level-desc" data-i18n="hardDesc">
+              Pocas pistas y análisis profundo para quienes buscan un reto mental exigente.
+            </p>
+            <div class="level-meta">
+              <div>
+                <span class="meta-label" data-i18n="solvedLabel">Resueltos</span>
+                <strong id="hardSolved">0</strong>
+              </div>
+              <div>
+                <span class="meta-label" data-i18n="bestTimeLabel">Mejor tiempo</span>
+                <strong id="hardBest">--:--</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-play-level" data-start-level="hard">
+              <span data-i18n="startHard">Iniciar Difícil</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Resume Saved Game Banner (hidden unless a saved game exists) -->
+      <section id="resumeBanner" class="resume-banner hidden" data-i18n-aria="resumeAria" aria-label="Reanudar partida guardada">
+        <div class="resume-info">
+          <span class="resume-kicker" data-i18n="gameInProgress">Partida en curso</span>
+          <p id="resumeSummary">Continúa tu partida guardada</p>
+        </div>
+        <div class="resume-actions">
+          <button type="button" id="discardSavedBtn" class="btn-ghost" data-i18n="discard">Descartar</button>
+          <button type="button" id="resumeGameBtn" class="btn-primary" data-i18n="resumeGame">Continuar</button>
+        </div>
+      </section>
+
+      <!-- Marketing Value Proposition Strip -->
+      <section class="benefits-section" data-i18n-aria="benefitsAria" aria-label="Ventajas del juego">
+        <div class="section-heading">
+          <h2 data-i18n="benefitsTitle">Diseñado para concentrarte y disfrutar</h2>
+        </div>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">&infin;</span>
+            <h3 data-i18n="benefit1Title">Tableros infinitos reales</h3>
+            <p data-i18n="benefit1Desc">Algoritmo en tiempo real que crea partidas nuevas con solución única verificada cada vez.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">&#9998;</span>
+            <h3 data-i18n="benefit2Title">Flujo ágil y notas inteligentes</h3>
+            <p data-i18n="benefit2Desc">Resaltado de fila, columna y bloque, notas de lápiz automáticas, pistas y atajos de teclado.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-icon" aria-hidden="true">&#9790;</span>
+            <h3 data-i18n="benefit3Title">Claro, Dark o Negro puro</h3>
+            <p data-i18n="benefit3Desc">Cambia al instante entre modo claro, oscuro o negro puro para jugar cómodo de día o de noche.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Conversion Banner -->
+      <section class="cta-banner">
+        <div class="cta-banner-text">
+          <h2 data-i18n="ctaTitle">¿Listo para superar tu mejor tiempo?</h2>
+          <p data-i18n="ctaSub">Lanza una partida aleatoria ahora o elige tu nivel favorito en un segundo.</p>
+        </div>
+        <button type="button" id="ctaRandomBtn" class="btn-random-hero">
+          <span class="dice-icon" aria-hidden="true">&#9861;</span>
+          <span data-i18n="ctaAction">Jugar ahora al azar</span>
+          <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- GAME VIEW -->
+    <main id="gameView" class="game-view hidden" data-i18n-aria="boardAria" aria-label="Tablero de Sudoku">
+      <div class="game-toolbar">
+        <button type="button" id="backHomeBtn" class="btn-ghost btn-sm">
+          <span aria-hidden="true">&larr;</span>
+          <span data-i18n="homeBtn">Inicio</span>
+        </button>
+
+        <div class="game-status-bar">
+          <span id="gameLevelBadge" class="difficulty-badge">Normal</span>
+          <span id="puzzleCluesBadge" class="clues-badge">34 pistas</span>
+          <div class="status-metric" data-i18n-title="mistakesTitle" title="Errores cometidos">
+            <span data-i18n="mistakesLabel">Errores</span>
+            <strong id="mistakesDisplay">0</strong>
+          </div>
+          <div class="status-metric" data-i18n-title="timeTitle" title="Tiempo transcurrido">
+            <span data-i18n="timeLabel">Tiempo</span>
+            <strong id="timerDisplay">00:00</strong>
+          </div>
+          <button type="button" id="pauseBtn" class="icon-btn btn-sm" data-i18n-aria="pauseAria" data-i18n-title="pauseTitle" aria-label="Pausar juego" title="Pausar / Reanudar">
+            <span id="pauseIcon">&#10074;&#10074;</span>
+          </button>
+        </div>
+
+        <div class="game-new-actions">
+          <button type="button" id="newSameLevelBtn" class="btn-ghost btn-sm" data-i18n="newBoard" data-i18n-title="newBoardTitle" title="Generar un nuevo tablero en este nivel">
+            Nuevo tablero
+          </button>
+          <button type="button" id="newRandomAnyBtn" class="btn-secondary btn-sm" data-i18n-title="randomLevelTitle" title="Elegir un nivel aleatorio y generar tablero">
+            &#9861; <span data-i18n="randomLevelBtn">Nivel aleatorio</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-workspace">
+        <!-- 9x9 Sudoku Board -->
+        <div class="board-container">
+          <div id="sudokuBoard" class="sudoku-board" role="grid" data-i18n-aria="gridAria" aria-label="Cuadrícula de Sudoku 9 por 9"></div>
+
+          <div id="pauseOverlay" class="pause-overlay hidden" aria-hidden="true">
+            <div class="pause-card">
+              <h3 data-i18n="pauseHeading">Juego en pausa</h3>
+              <p data-i18n="pauseSub">Tómate un respiro. Tu cronómetro está detenido.</p>
+              <button type="button" id="resumeOverlayBtn" class="btn-primary" data-i18n="resumeBtn">Reanudar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls & Number Pad -->
+        <aside class="controls-panel" data-i18n-aria="controlsAria" aria-label="Controles del juego">
+          <div class="action-tools">
+            <button type="button" id="undoBtn" class="tool-btn" data-i18n-title="undoTitle" title="Deshacer (Ctrl+Z / Z)">
+              <span class="tool-icon" aria-hidden="true">&#8630;</span>
+              <span data-i18n="undoBtn">Deshacer</span>
+            </button>
+            <button type="button" id="eraseBtn" class="tool-btn" data-i18n-title="eraseTitle" title="Borrar celda (Retroceso)">
+              <span class="tool-icon" aria-hidden="true">&#9003;</span>
+              <span data-i18n="eraseBtn">Borrar</span>
+            </button>
+            <button type="button" id="notesBtn" class="tool-btn" aria-pressed="false" data-i18n-title="notesTitle" title="Activar notas de lápiz (N)">
+              <span class="tool-icon" aria-hidden="true">&#9998;</span>
+              <span><span data-i18n="notesBtn">Notas</span> <em id="notesStateBadge" class="notes-badge">NO</em></span>
+            </button>
+            <button type="button" id="hintBtn" class="tool-btn" data-i18n-title="hintTitle" title="Revelar celda seleccionada (H)">
+              <span class="tool-icon" aria-hidden="true">&#9733;</span>
+              <span data-i18n="hintBtn">Pista</span>
+            </button>
+          </div>
+
+          <div class="numpad" role="group" data-i18n-aria="numpadAria" aria-label="Teclado numérico">
+            <!-- Buttons 1-9 -->
+            <button type="button" class="num-btn" data-num="1"><span class="num-val">1</span><span class="num-rem" id="rem-1">9</span></button>
+            <button type="button" class="num-btn" data-num="2"><span class="num-val">2</span><span class="num-rem" id="rem-2">9</span></button>
+            <button type="button" class="num-btn" data-num="3"><span class="num-val">3</span><span class="num-rem" id="rem-3">9</span></button>
+            <button type="button" class="num-btn" data-num="4"><span class="num-val">4</span><span class="num-rem" id="rem-4">9</span></button>
+            <button type="button" class="num-btn" data-num="5"><span class="num-val">5</span><span class="num-rem" id="rem-5">9</span></button>
+            <button type="button" class="num-btn" data-num="6"><span class="num-val">6</span><span class="num-rem" id="rem-6">9</span></button>
+            <button type="button" class="num-btn" data-num="7"><span class="num-val">7</span><span class="num-rem" id="rem-7">9</span></button>
+            <button type="button" class="num-btn" data-num="8"><span class="num-val">8</span><span class="num-rem" id="rem-8">9</span></button>
+            <button type="button" class="num-btn" data-num="9"><span class="num-val">9</span><span class="num-rem" id="rem-9">9</span></button>
+          </div>
+
+          <div class="shortcuts-card">
+            <span class="shortcuts-title" data-i18n="shortcutsTitle">Atajos de teclado</span>
+            <ul>
+              <li><kbd>1&ndash;9</kbd> <span data-i18n="shortcutPlace">Colocar número</span></li>
+              <li><kbd data-i18n="shortcutArrowsKey">Flechas</kbd> <span data-i18n="shortcutMove">Mover celda</span></li>
+              <li><kbd>N</kbd> <span data-i18n="shortcutNotes">Notas de lápiz</span></li>
+              <li><kbd>Z</kbd> <span data-i18n="shortcutUndo">Deshacer</span> &bull; <kbd>H</kbd> <span data-i18n="shortcutHint">Pista</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span class="footer-brand" data-i18n="footerBrand">Infinite Sudoku &bull; Lógica clásica 9&times;9</span>
+      <span class="footer-credit">Programado por <strong>Cristian Donaire</strong></span>
+    </footer>
+
+    <!-- VICTORY MODAL -->
+    <div id="victoryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+      <div class="modal-card">
+        <div class="victory-emblem" aria-hidden="true">&#10003;</div>
+        <span id="victoryLevelPill" class="difficulty-badge">Normal</span>
+        <h2 id="victoryTitle" data-i18n="victoryTitle">¡Tablero resuelto!</h2>
+        <p id="victoryMessage" class="victory-sub">¿Listo para el siguiente tablero aleatorio?</p>
+
+        <div class="victory-stats">
+          <div class="v-stat">
+            <span data-i18n="timeLabel">Tiempo</span>
+            <strong id="winTime">00:00</strong>
+          </div>
+          <div class="v-stat">
+            <span data-i18n="mistakesLabel">Errores</span>
+            <strong id="winMistakes">0</strong>
+          </div>
+          <div class="v-stat">
+            <span data-i18n="hintsLabel">Pistas</span>
+            <strong id="winHints">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="nextSameBtn" class="btn-primary" data-i18n="nextRandomPuzzle">Siguiente tablero aleatorio</button>
+          <button type="button" id="nextRandomLevelBtn" class="btn-secondary">&#9861; <span data-i18n="randomLevelBtn">Nivel aleatorio</span></button>
+          <button type="button" id="winHomeBtn" class="btn-ghost" data-i18n="backToHome">Volver al inicio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="sudoku.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

@@ -126,7 +126,31 @@
       resumeSummaryTpl: 'Tablero {level} • {filled}/81 completadas • {time}',
       victoryNewBestTpl: '¡Nuevo récord personal en {level}!',
       victoryReady: '¿Listo para otro tablero recién generado?',
-      cellAriaTpl: 'Fila {row} Columna {col}'
+      cellAriaTpl: 'Fila {row} Columna {col}',
+      musicBarAria: 'Reproductor de música clásica MIDI',
+      musicPlayAria: 'Reproducir o pausar música',
+      musicPlayTitle: 'Reproducir / Pausar MIDI',
+      musicKicker: 'Clásicas sin copyright • Audio Acústico + MP3',
+      musicSelectLabel: 'Obra clásica',
+      trackElise: 'Para Elisa — Beethoven',
+      trackBach: 'Preludio en Do Mayor — Bach',
+      trackSatie: 'Gymnopédie N.º 1 — Satie',
+      trackCanon: 'Canon en Re — Pachelbel',
+      trackEliseShort: 'Para Elisa',
+      trackBachShort: 'Preludio en Do Mayor (BWV 846)',
+      trackSatieShort: 'Gymnopédie N.º 1',
+      trackCanonShort: 'Canon en Re',
+      musicNextAria: 'Siguiente obra',
+      musicNextTitle: 'Siguiente obra',
+      musicTimbreLabel: 'Sonido acústico',
+      timbrePiano: 'Piano de Cola',
+      timbreStrings: 'Cuerdas Suaves',
+      timbreHarp: 'Arpa Acústica',
+      timbreChiptune: '8-Bit Retro',
+      musicMp3Btn: '+ MP3',
+      musicMp3Title: 'Cargar archivo MP3 liviano desde tu dispositivo',
+      musicMp3Source: 'MP3 Local',
+      musicVolumeTitle: 'Volumen'
     },
     en: {
       pageTitle: 'Infinite Sudoku — Easy, Normal & Hard',
@@ -242,7 +266,31 @@
       resumeSummaryTpl: '{level} puzzle • {filled}/81 filled • {time}',
       victoryNewBestTpl: 'New personal best for {level}!',
       victoryReady: 'Ready for another freshly generated board?',
-      cellAriaTpl: 'Row {row} Column {col}'
+      cellAriaTpl: 'Row {row} Column {col}',
+      musicBarAria: 'Classical MIDI music player',
+      musicPlayAria: 'Play or pause music',
+      musicPlayTitle: 'Play / Pause MIDI',
+      musicKicker: 'Public domain classics • Acoustic + MP3',
+      musicSelectLabel: 'Classical piece',
+      trackElise: 'Für Elise — Beethoven',
+      trackBach: 'Prelude in C Major — Bach',
+      trackSatie: 'Gymnopédie No. 1 — Satie',
+      trackCanon: 'Canon in D — Pachelbel',
+      trackEliseShort: 'Für Elise',
+      trackBachShort: 'Prelude in C Major (BWV 846)',
+      trackSatieShort: 'Gymnopédie No. 1',
+      trackCanonShort: 'Canon in D',
+      musicNextAria: 'Next piece',
+      musicNextTitle: 'Next piece',
+      musicTimbreLabel: 'Acoustic sound',
+      timbrePiano: 'Grand Piano',
+      timbreStrings: 'Warm Strings',
+      timbreHarp: 'Concert Harp',
+      timbreChiptune: '8-Bit Retro',
+      musicMp3Btn: '+ MP3',
+      musicMp3Title: 'Load a lightweight MP3 file from your device',
+      musicMp3Source: 'Local MP3',
+      musicVolumeTitle: 'Volume'
     },
     de: {
       pageTitle: 'Infinite Sudoku — Leicht, Normal & Schwer',
@@ -358,7 +406,31 @@
       resumeSummaryTpl: '{level}-Rätsel • {filled}/81 ausgefüllt • {time}',
       victoryNewBestTpl: 'Neue persönliche Bestzeit für {level}!',
       victoryReady: 'Bereit für ein weiteres neu generiertes Spielfeld?',
-      cellAriaTpl: 'Zeile {row} Spalte {col}'
+      cellAriaTpl: 'Zeile {row} Spalte {col}',
+      musicBarAria: 'Klassischer MIDI-Musikplayer',
+      musicPlayAria: 'Musik abspielen oder pausieren',
+      musicPlayTitle: 'MIDI abspielen / pausieren',
+      musicKicker: 'Gemeinfreie Klassiker • Akustik + MP3',
+      musicSelectLabel: 'Klassisches Werk',
+      trackElise: 'Für Elise — Beethoven',
+      trackBach: 'Präludium in C-Dur — Bach',
+      trackSatie: 'Gymnopédie Nr. 1 — Satie',
+      trackCanon: 'Kanon in D — Pachelbel',
+      trackEliseShort: 'Für Elise',
+      trackBachShort: 'Präludium in C-Dur (BWV 846)',
+      trackSatieShort: 'Gymnopédie Nr. 1',
+      trackCanonShort: 'Kanon in D',
+      musicNextAria: 'Nächstes Werk',
+      musicNextTitle: 'Nächstes Werk',
+      musicTimbreLabel: 'Akustik-Klang',
+      timbrePiano: 'Konzertflügel',
+      timbreStrings: 'Weiche Streicher',
+      timbreHarp: 'Konzertharfe',
+      timbreChiptune: '8-Bit Retro',
+      musicMp3Btn: '+ MP3',
+      musicMp3Title: 'Leichte MP3-Datei vom Gerät laden',
+      musicMp3Source: 'Lokale MP3',
+      musicVolumeTitle: 'Lautstärke'
     }
   };
 
@@ -440,6 +512,17 @@
     streakCount: document.getElementById('streakCount'),
     langSwitcher: document.getElementById('langSwitcher'),
     themeSwitcher: document.getElementById('themeSwitcher'),
+
+    musicPlayBtn: document.getElementById('musicPlayBtn'),
+    musicPlayIcon: document.getElementById('musicPlayIcon'),
+    musicTrackTitle: document.getElementById('musicTrackTitle'),
+    musicTrackComposer: document.getElementById('musicTrackComposer'),
+    musicTrackSelect: document.getElementById('musicTrackSelect'),
+    musicNextBtn: document.getElementById('musicNextBtn'),
+    musicTimbreSelect: document.getElementById('musicTimbreSelect'),
+    musicMp3Btn: document.getElementById('musicMp3Btn'),
+    musicMp3Input: document.getElementById('musicMp3Input'),
+    musicVolumeSlider: document.getElementById('musicVolumeSlider'),
 
     randomLevelBtn: document.getElementById('randomLevelBtn'),
     ctaRandomBtn: document.getElementById('ctaRandomBtn'),
@@ -550,9 +633,80 @@
     });
 
     renderResumeBanner();
+    if (window.MidiMusicPlayer) {
+      renderMusicState(window.MidiMusicPlayer.getState());
+    }
     if (state.game) {
       renderAllGameUI();
     }
+  }
+
+  /* ---------------- Classical MIDI Music Bar ---------------- */
+  function renderMusicState(musicState) {
+    if (!musicState || !el.musicPlayBtn) return;
+
+    el.musicPlayBtn.classList.toggle('is-playing', musicState.isPlaying);
+    el.musicPlayBtn.setAttribute('aria-pressed', String(musicState.isPlaying));
+    el.musicPlayIcon.innerHTML = musicState.isPlaying ? '&#10074;&#10074;' : '&#9654;';
+
+    const isMp3 = musicState.mode === 'mp3' && Boolean(musicState.mp3Name);
+
+    if (isMp3) {
+      el.musicTrackTitle.textContent = musicState.mp3Name;
+      el.musicTrackComposer.textContent = t('musicMp3Source');
+    } else if (musicState.track) {
+      const shortKey = musicState.track.titleKey + 'Short';
+      el.musicTrackTitle.textContent = t(shortKey);
+      el.musicTrackComposer.textContent = musicState.track.composer;
+    }
+
+    if (el.musicTrackSelect) {
+      el.musicTrackSelect.value = String(musicState.trackIndex);
+    }
+    if (el.musicTimbreSelect) {
+      el.musicTimbreSelect.value = musicState.timbre;
+      el.musicTimbreSelect.disabled = isMp3;
+    }
+    if (el.musicMp3Btn) {
+      el.musicMp3Btn.classList.toggle('is-active', isMp3);
+    }
+    if (el.musicVolumeSlider) {
+      el.musicVolumeSlider.value = String(musicState.volume);
+    }
+  }
+
+  function initMusic() {
+    if (!window.MidiMusicPlayer || !el.musicPlayBtn) return;
+
+    window.MidiMusicPlayer.subscribe(renderMusicState);
+
+    el.musicPlayBtn.addEventListener('click', function () {
+      window.MidiMusicPlayer.togglePlay();
+    });
+    el.musicNextBtn.addEventListener('click', function () {
+      window.MidiMusicPlayer.nextTrack();
+    });
+    el.musicTrackSelect.addEventListener('change', function () {
+      window.MidiMusicPlayer.selectTrack(parseInt(el.musicTrackSelect.value, 10), false);
+    });
+    el.musicTimbreSelect.addEventListener('change', function () {
+      window.MidiMusicPlayer.setTimbre(el.musicTimbreSelect.value);
+    });
+    if (el.musicMp3Btn && el.musicMp3Input) {
+      el.musicMp3Btn.addEventListener('click', function () {
+        el.musicMp3Input.click();
+      });
+      el.musicMp3Input.addEventListener('change', function () {
+        const file = el.musicMp3Input.files && el.musicMp3Input.files[0];
+        if (file) {
+          window.MidiMusicPlayer.loadLocalMp3(file);
+        }
+        el.musicMp3Input.value = '';
+      });
+    }
+    el.musicVolumeSlider.addEventListener('input', function () {
+      window.MidiMusicPlayer.setVolume(parseFloat(el.musicVolumeSlider.value));
+    });
   }
 
   function initLanguage() {
@@ -1234,6 +1388,7 @@
     initTheme();
     buildBoardDOM();
     initLanguage();
+    initMusic();
     bindEvents();
     renderStats();
     renderResumeBanner();

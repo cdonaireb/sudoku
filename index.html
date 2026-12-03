@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Infinite Sudoku — Fácil, Normal y Difícil</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -85,6 +86,93 @@
         </div>
       </div>
     </header>
+
+    <!-- Public-Domain Classical MIDI Bar -->
+    <section class="music-bar" data-i18n-aria="musicBarAria" aria-label="Reproductor de música clásica MIDI">
+      <div class="music-bar-left">
+        <button
+          type="button"
+          id="musicPlayBtn"
+          class="music-play-btn"
+          aria-pressed="false"
+          data-i18n-aria="musicPlayAria"
+          data-i18n-title="musicPlayTitle"
+          aria-label="Reproducir o pausar música"
+          title="Reproducir / Pausar MIDI"
+        >
+          <span id="musicPlayIcon" aria-hidden="true">&#9654;</span>
+        </button>
+        <div class="music-meta">
+          <span class="music-kicker" data-i18n="musicKicker">Clásicas sin copyright &bull; Estilo MIDI</span>
+          <div class="music-track-row">
+            <strong id="musicTrackTitle">Para Elisa</strong>
+            <span id="musicTrackComposer" class="music-composer">L. van Beethoven (1810)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="music-bar-controls">
+        <label class="sr-only" for="musicTrackSelect" data-i18n="musicSelectLabel">Obra clásica</label>
+        <select id="musicTrackSelect" class="music-select" data-i18n-aria="musicSelectLabel" aria-label="Obra clásica">
+          <option value="0" data-i18n="trackElise">Para Elisa — Beethoven</option>
+          <option value="1" data-i18n="trackBach">Preludio en Do Mayor — Bach</option>
+          <option value="2" data-i18n="trackSatie">Gymnopédie N.º 1 — Satie</option>
+          <option value="3" data-i18n="trackCanon">Canon en Re — Pachelbel</option>
+        </select>
+
+        <button
+          type="button"
+          id="musicNextBtn"
+          class="icon-btn btn-sm"
+          data-i18n-aria="musicNextAria"
+          data-i18n-title="musicNextTitle"
+          aria-label="Siguiente obra"
+          title="Siguiente obra"
+        >
+          <span aria-hidden="true">&#9197;</span>
+        </button>
+
+        <label class="sr-only" for="musicTimbreSelect" data-i18n="musicTimbreLabel">Sonido acústico</label>
+        <select id="musicTimbreSelect" class="music-select music-select-sm" data-i18n-aria="musicTimbreLabel" aria-label="Sonido acústico">
+          <option value="piano" data-i18n="timbrePiano">Piano de Cola</option>
+          <option value="strings" data-i18n="timbreStrings">Cuerdas Suaves</option>
+          <option value="harp" data-i18n="timbreHarp">Arpa Acústica</option>
+          <option value="chiptune" data-i18n="timbreChiptune">8-Bit Retro</option>
+        </select>
+
+        <button
+          type="button"
+          id="musicMp3Btn"
+          class="music-mp3-btn"
+          data-i18n="musicMp3Btn"
+          data-i18n-title="musicMp3Title"
+          title="Cargar archivo MP3 liviano desde tu dispositivo"
+        >
+          + MP3
+        </button>
+        <input
+          type="file"
+          id="musicMp3Input"
+          accept=".mp3,audio/mpeg,audio/mp3,audio/ogg,audio/wav"
+          hidden
+        />
+
+        <div class="music-volume-wrap" data-i18n-title="musicVolumeTitle" title="Volumen">
+          <span class="volume-glyph" aria-hidden="true">&#128266;</span>
+          <input
+            type="range"
+            id="musicVolumeSlider"
+            class="music-volume"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.45"
+            data-i18n-aria="musicVolumeTitle"
+            aria-label="Volumen"
+          />
+        </div>
+      </div>
+    </section>
 
     <!-- HOME VIEW -->
     <main id="homeView" class="home-view" data-i18n-aria="homeAria" aria-label="Inicio de Sudoku">
@@ -434,6 +522,7 @@
   </div>
 
   <script defer src="sudoku.js"></script>
+  <script defer src="music.js"></script>
   <script defer src="app.js"></script>
 </body>
 </html>
